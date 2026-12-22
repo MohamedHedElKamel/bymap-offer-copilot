@@ -3,6 +3,7 @@
 Usage:  python -m evaluation.run_eval
 Writes evaluation/results_<model>.json (every case) and results_<model>.md (summary table).
 """
+import sys
 import json
 import os
 import time
@@ -62,15 +63,21 @@ def run_case(shops: list, case: dict) -> dict:
         try:
             return {"id": case["id"], "result": generate(shop, case["words"], TODAY)}
         except Exception as e:
-            error = type(e).__name__
+            error = f"{type(e).__name__}: {str(e)[:200]}"
             time.sleep(5)
     return {"id": case["id"], "error": error}
 
 
 def main() -> None:
     data = json.loads((HERE / "cases.json").read_text(encoding="utf-8"))
+    only = [int(a) for a in sys.argv[1:]]  # e.g. "19 20" reruns only those cases
+    saved = HERE / f"results_{MODEL.replace('/', '_')}.json"
+    old = {r["id"]: r for r in json.loads(saved.read_text(encoding="utf-8"))} if only and saved.exists() else {}
     runs = []
     for case in data["cases"]:
+        if only and case["id"] not in only and case["id"] in old:
+            runs.append(old[case["id"]])  # keep the earlier result
+            continue
         run = run_case(data["shops"], case)
         if "result" in run:
             run["score"] = score(run["result"], case)

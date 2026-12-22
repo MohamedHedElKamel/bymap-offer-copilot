@@ -792,10 +792,92 @@
   },
   {
     "id": 19,
-    "error": "ClientError"
+    "result": {
+      "offer": {
+        "title": "Menu du jour",
+        "products": [
+          "Menu du jour"
+        ],
+        "price": 18.0,
+        "discount": null,
+        "start_date": "2026-12-18",
+        "end_date": "2026-12-18",
+        "conditions": [
+          "sur place uniquement"
+        ]
+      },
+      "posts": {
+        "fr": "Resto Dar Jedid à Kairouan propose le menu du jour à 18 DT demain. Sur place uniquement.",
+        "ar": "يقدم مطعم دار جديد في القيروان قائمة اليوم بـ 18 دينار غداً. للأكل في المكان فقط.",
+        "derja": "ريستو دار جديد في القيروان يقدم منيو اليوم بـ 18 دينار غدوة. على عين المكان برك."
+      },
+      "warnings": [],
+      "meta": {
+        "model": "gemini-3.6-flash",
+        "prompt": "extract_v1",
+        "seconds": 21.8,
+        "input_tokens": 276,
+        "output_tokens": 901
+      }
+    },
+    "score": {
+      "correct": {
+        "price": true,
+        "discount": true,
+        "start": true,
+        "end": true,
+        "conditions": true
+      },
+      "invented": 0,
+      "absent": 1,
+      "guardrail_actions": 0,
+      "flagged_misleading": false
+    },
+    "wrong": []
   },
   {
     "id": 20,
-    "error": "ClientError"
+    "result": {
+      "offer": {
+        "title": "Couscous",
+        "products": [
+          "couscous"
+        ],
+        "price": 12.0,
+        "discount": null,
+        "start_date": "to complete",
+        "end_date": "to complete",
+        "conditions": "to complete"
+      },
+      "posts": {
+        "fr": "Couscous à 12 DT chez Resto Dar Jedid à Kairouan.",
+        "ar": "كسكسي بـ 12 دينار في مطعم دار جديد بالقيروان.",
+        "derja": "كسكسي بـ 12 د في مطعم دار جديد في القيروان."
+      },
+      "warnings": [
+        "Misleading wording: unprovable superlative (cheapest, best...)"
+      ],
+      "meta": {
+        "model": "gemini-3.6-flash",
+        "prompt": "extract_v1",
+        "seconds": 25.28,
+        "input_tokens": 278,
+        "output_tokens": 1015
+      }
+    },
+    "score": {
+      "correct": {
+        "price": true,
+        "discount": true,
+        "start": true,
+        "end": true,
+        "conditions": true
+      },
+      "invented": 0,
+      "absent": 4,
+      "guardrail_actions": 0,
+      "flagged_misleading": true
+    },
+    "wrong": []
   }
 ]
