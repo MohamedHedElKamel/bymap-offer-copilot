@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ByMap offer copilot</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--mut:#6b6b70;--line:#d8d8de;--acc:#0a6cff;--warn:#b45309;--todo:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#18181b;--fg:#f2f2f3;--mut:#a0a0a8;--line:#3a3a42;--acc:#6aa6ff;--warn:#fbbf24;--todo:#ff7b72}}
+body{font:16px system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:760px;margin:0 auto;padding:16px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,textarea{width:100%;box-sizing:border-box;padding:8px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px}
+input.todo,textarea.todo{border-color:var(--todo);border-width:2px}
+button{margin-top:14px;padding:10px 18px;font:inherit;border:0;border-radius:6px;background:var(--acc);color:#fff;cursor:pointer}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px}.row>div{flex:1}
+.warn{color:var(--warn)}.err{color:var(--todo)}.mut{color:var(--mut);font-size:14px}
+#review{display:none;border-top:1px solid var(--line);margin-top:20px}
+.rtl{direction:rtl;text-align:right}
+li{margin:4px 0}
+</style></head><body>
+<h1>Offer copilot</h1>
+<div class="row">
+  <div><label>Shop name</label><input id="s-name" value="Pizza Test"></div>
+  <div><label>Category</label><input id="s-cat" value="pizzeria"></div>
+  <div><label>City</label><input id="s-city" value="Sidi Bouzid"></div>
+</div>
+<label>Your offer in a few words (any language)</label>
+<textarea id="words" rows="2">tuna pizza buy 2 get 1 free this weekend</textarea>
+<button id="go">Generate</button> <span id="status" class="mut"></span>
+
+<section id="review">
+  <h2>Review before approving</h2>
+  <ul id="warnings" class="warn"></ul>
+  <p class="mut">Red fields are missing from your words. Nothing is published until you approve.</p>
+  <label>Title</label><input id="f-title">
+  <label>Products (comma separated)</label><input id="f-products">
+  <div class="row">
+    <div><label>Price (DT)</label><input id="f-price"></div>
+    <div><label>Discount</label><input id="f-discount"></div>
+  </div>
+  <div class="row">
+    <div><label>Start date</label><input id="f-start" type="date"></div>
+    <div><label>End date</label><input id="f-end" type="date"></div>
+  </div>
+  <label>Conditions (one per line)</label><textarea id="f-cond" rows="2"></textarea>
+  <label style="font-weight:400"><input id="f-nocond" type="checkbox" style="width:auto"> This offer has no conditions</label>
+  <label>Post, French</label><textarea id="p-fr" rows="3"></textarea>
+  <label>Post, Arabic</label><textarea id="p-ar" rows="3" class="rtl"></textarea>
+  <label>Post, Derja</label><textarea id="p-derja" rows="3" class="rtl"></textarea>
+  <button id="approve">Approve</button> <span id="a-status"></span>
+</section>
+
+<h2>History</h2><ul id="history" class="mut"></ul>
+
+<script>
+const $ = id => document.getElementById(id);
+const TODO = "to complete";
+let currentId = null;
+
+// Fill the form with the proposal; fields still "to complete" turn red and stay empty.
+function fill(inputId, value) {
+  const el = $(inputId), missing = value === TODO;
+  el.value = missing || value == null ? "" : value;
+  el.classList.toggle("todo", missing);
+}
+
+function show(r) {
+  currentId = r.id;
+  fill("f-title", r.offer.title);
+  fill("f-products", r.offer.products.join(", "));
+  fill("f-price", r.offer.price);
+  fill("f-discount", r.offer.discount);
+  fill("f-start", r.offer.start_date);
+  fill("f-end", r.offer.end_date);
+  fill("f-cond", r.offer.conditions === TODO ? TODO : r.offer.conditions.join("\n"));
+  $("f-nocond").checked = Array.isArray(r.offer.conditions) && r.offer.conditions.length === 0;
+  for (const k of ["fr", "ar", "derja"]) $("p-" + k).value = r.posts[k];
+  $("warnings").replaceChildren(...r.warnings.map(w => Object.assign(document.createElement("li"), {textContent: w})));
+  $("a-status").textContent = "";
+  $("approve").disabled = false;
+  $("review").style.display = "block";
+}
+
+// Read the (possibly edited) form back into the schema the server expects.
+function collect() {
+  const val = id => $(id).value.trim();
+  const lines = val("f-cond").split("\n").map(l => l.trim()).filter(Boolean);
+  let price = val("f-price") ? Number(val("f-price").replace(",", ".")) : (val("f-discount") ? null : TODO);
+  if (Number.isNaN(price)) price = TODO;
+  return {
+    offer: {
+      title: val("f-title"),
+      products: val("f-products").split(",").map(p => p.trim()).filter(Boolean),
+      price, discount: val("f-discount") || null,
+      start_date: val("f-start") || TODO, end_date: val("f-end") || TODO,
+      conditions: lines.length ? lines : ($("f-nocond").checked ? [] : TODO),
+    },
+    posts: {fr: val("p-fr"), ar: val("p-ar"), derja: val("p-derja")},
+  };
+}
+
+async function loadHistory() {
+  const rows = await (await fetch("/api/offers")).json();
+  $("history").replaceChildren(...rows.map(r => {
+    const li = Object.assign(document.createElement("li"), {textContent: `#${r.id} · ${r.status} · ${r.words} `});
+    if (r.status === "approved") {  // Edit only exists for approved offers
+      const b = Object.assign(document.createElement("button"), {textContent: "Edit"});
+      b.style.cssText = "margin:0;padding:2px 10px";
+      b.onclick = () => edit(r.id);
+      li.append(b);
+    }
+    return li;
+  }));
+}
+
+async function edit(id) {
+  const row = await (await fetch(`/api/offers/${id}`)).json();
+  const latest = row.approved[row.approved.length - 1];  // latest approved version
+  show({id, offer: latest.offer, posts: latest.posts,
+        warnings: ["Editing an approved offer: your changes only count once you approve again."]});
+  $("status").textContent = "";
+  $("review").scrollIntoView();
+}
+
+$("go").onclick = async () => {
+  $("go").disabled = true;
+  $("status").textContent = "Generating… this can take up to a minute.";
+  try {
+    const res = await fetch("/api/generate", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({shop: {name: $("s-name").value, category: $("s-cat").value, city: $("s-city").value},
+                            words: $("words").value})});
+    if (!res.ok) throw new Error((await res.json()).detail);
+    show(await res.json());
+    $("status").textContent = "";
+  } catch (e) { $("status").textContent = e.message; $("status").className = "err"; }
+  $("go").disabled = false;
+  loadHistory();
+};
+
+$("approve").onclick = async () => {
+  const res = await fetch(`/api/offers/${currentId}/approve`, {method: "POST",
+    headers: {"Content-Type": "application/json"}, body: JSON.stringify(collect())});
+  const body = await res.json();
+  if (res.ok) { $("review").style.display = "none"; $("status").className = "mut"; $("status").textContent = `Offer #${currentId} approved and recorded.`; }
+  else { $("a-status").className = "err"; $("a-status").textContent = body.detail.missing ? "Still to complete: " + body.detail.missing.join(", ") : body.detail; }
+  loadHistory();
+};
+loadHistory();
+</script></body></html>
