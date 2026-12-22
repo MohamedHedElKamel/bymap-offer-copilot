@@ -71,7 +71,7 @@ function show(r) {
   fill("f-start", r.offer.start_date);
   fill("f-end", r.offer.end_date);
   fill("f-cond", r.offer.conditions === TODO ? TODO : r.offer.conditions.join("\n"));
-  $("f-nocond").checked = Array.isArray(r.offer.conditions) && r.offer.conditions.length === 0;
+  $("f-nocond").checked = false;
   for (const k of ["fr", "ar", "derja"]) $("p-" + k).value = r.posts[k];
   $("warnings").replaceChildren(...r.warnings.map(w => Object.assign(document.createElement("li"), {textContent: w})));
   $("a-status").textContent = "";
@@ -99,25 +99,8 @@ function collect() {
 
 async function loadHistory() {
   const rows = await (await fetch("/api/offers")).json();
-  $("history").replaceChildren(...rows.map(r => {
-    const li = Object.assign(document.createElement("li"), {textContent: `#${r.id} · ${r.status} · ${r.words} `});
-    if (r.status === "approved") {  // Edit only exists for approved offers
-      const b = Object.assign(document.createElement("button"), {textContent: "Edit"});
-      b.style.cssText = "margin:0;padding:2px 10px";
-      b.onclick = () => edit(r.id);
-      li.append(b);
-    }
-    return li;
-  }));
-}
-
-async function edit(id) {
-  const row = await (await fetch(`/api/offers/${id}`)).json();
-  const latest = row.approved[row.approved.length - 1];  // latest approved version
-  show({id, offer: latest.offer, posts: latest.posts,
-        warnings: ["Editing an approved offer: your changes only count once you approve again."]});
-  $("status").textContent = "";
-  $("review").scrollIntoView();
+  $("history").replaceChildren(...rows.map(r => Object.assign(document.createElement("li"),
+    {textContent: `#${r.id} · ${r.status} · ${r.words}`})));
 }
 
 $("go").onclick = async () => {
@@ -139,7 +122,7 @@ $("approve").onclick = async () => {
   const res = await fetch(`/api/offers/${currentId}/approve`, {method: "POST",
     headers: {"Content-Type": "application/json"}, body: JSON.stringify(collect())});
   const body = await res.json();
-  if (res.ok) { $("review").style.display = "none"; $("status").className = "mut"; $("status").textContent = `Offer #${currentId} approved and recorded.`; }
+  if (res.ok) { $("a-status").textContent = "Approved and recorded."; $("a-status").className = "mut"; $("approve").disabled = true; }
   else { $("a-status").className = "err"; $("a-status").textContent = body.detail.missing ? "Still to complete: " + body.detail.missing.join(", ") : body.detail; }
   loadHistory();
 };

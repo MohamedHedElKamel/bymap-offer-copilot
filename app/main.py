@@ -1,4 +1,3 @@
-import json
 import logging
 from pathlib import Path
 
@@ -10,7 +9,6 @@ from . import db
 from .approval import missing_fields
 from .generate import generate
 from .schema import Offer, Posts, Shop
-
 
 app = FastAPI(title="ByMap offer copilot")
 
@@ -41,6 +39,8 @@ def api_approve(offer_id: int, body: ApproveIn):
     row = db.get(offer_id)
     if not row:
         raise HTTPException(404, "Unknown offer")
+    if row["status"] == "approved":
+        raise HTTPException(409, "Already approved")
     # Nothing is approved while a field is still "to complete".
     if missing := missing_fields(body.offer, body.posts):
         raise HTTPException(422, detail={"missing": missing})
@@ -52,13 +52,5 @@ def api_approve(offer_id: int, body: ApproveIn):
 def api_history():
     return db.history()
 
-@app.get("/api/offers/{offer_id}")
-def api_offer(offer_id: int):
-    row = db.get(offer_id)
-    if not row:
-        raise HTTPException(404, "Unknown offer")
-    approved = json.loads(row["approved"]) if row["approved"] else []
-    return {"id": row["id"], "status": row["status"], "generated": json.loads(row["generated"]),
-            "approved": approved if isinstance(approved, list) else [approved]}
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent.parent / "static", html=True))

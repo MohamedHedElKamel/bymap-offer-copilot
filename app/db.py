@@ -35,15 +35,10 @@ def get(offer_id: int) -> dict | None:
 
 
 def approve(offer_id: int, approved: dict) -> None:
-    # Every approval is kept as a new version; nothing is ever overwritten.
-    row = get(offer_id)
-    versions = json.loads(row["approved"]) if row["approved"] else []
-    if isinstance(versions, dict):  # row approved before versions existed
-        versions = [versions]
-    versions.append({**approved, "approved_at": _now()})
+    # The generated version is never overwritten: both versions stay on record.
     with _conn() as c:
         c.execute("UPDATE offers SET status='approved', approved=?, approved_at=? WHERE id=?",
-                  (json.dumps(versions, ensure_ascii=False), _now(), offer_id))
+                  (json.dumps(approved, ensure_ascii=False), _now(), offer_id))
 
 
 def history(limit: int = 50) -> list[dict]:
