@@ -1,0 +1,28 @@
+{
+  "offer": {
+    "title": "Offre Tuna Pizza",
+    "products": [
+      "tuna pizza"
+    ],
+    "price": null,
+    "discount": "buy 2 get 1 free",
+    "start_date": "2026-12-19",
+    "end_date": "2026-12-20",
+    "conditions": "to complete"
+  },
+  "posts": {
+    "fr": "Offre chez Pizza Test à Sidi Bouzid : achetez 2 pizzas au thon et obtenez 1 gratuite ce week-end !",
+    "ar": "عرض في بيتزا تست في سيدي بوزيد: اشترِ 2 بيتزا تونة واحصل على 1 مجاناً نهاية هذا الأسبوع!",
+    "derja": "عرض في Pizza Test في سيدي بوزيد: اشري 2 بيتزا طن وخذ 1 بلاش الويكاند هذا!"
+  },
+  "warnings": [
+    "Misleading wording: 'free' while a purchase is required"
+  ],
+  "meta": {
+    "model": "gemini-3.6-flash",
+    "prompt": "extract_v1",
+    "seconds": 315.43,
+    "input_tokens": 273,
+    "output_tokens": 941
+  }
+}
