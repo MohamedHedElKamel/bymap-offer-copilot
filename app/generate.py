@@ -13,6 +13,7 @@ from .guardrails import check
 from .schema import Draft, Shop
 
 load_dotenv()
+THINKING = os.getenv("THINKING_LEVEL")  # optional: "low" = less thinking, faster and cheaper
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 PROMPT_VERSION = "extract_v1"
 PROMPT = (Path(__file__).parent.parent / "prompts" / f"{PROMPT_VERSION}.txt").read_text(encoding="utf-8")
@@ -20,15 +21,18 @@ PROMPT = (Path(__file__).parent.parent / "prompts" / f"{PROMPT_VERSION}.txt").re
 
 def generate(shop: Shop, words: str, today: date | None = None) -> dict:
     client = genai.Client()  # reads GEMINI_API_KEY from the environment (.env), never from code
+    config = types.GenerateContentConfig(
+        system_instruction=PROMPT,
+        response_mime_type="application/json",
+        response_schema=Draft,
+    )
+    if THINKING:
+        config.thinking_config = types.ThinkingConfig(thinking_level=THINKING)
     start = time.perf_counter()
     response = client.models.generate_content(
         model=MODEL,
         contents=f"Shop: {shop.model_dump_json()}\nOwner's words: {words}",
-        config=types.GenerateContentConfig(
-            system_instruction=PROMPT,
-            response_mime_type="application/json",
-            response_schema=Draft,
-        ),
+        config=config,
     )
     seconds = time.perf_counter() - start
     # Schema validation first, then guardrails: the model's output is only a draft.

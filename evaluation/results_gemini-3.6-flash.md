@@ -7,5 +7,5 @@
 | Invented values removed by the guardrails | 1 |
 | Misleading wording caught | 6 / 6 |
 | False alarms | 0 / 14 |
-| Average response time | 22.0 s |
-| Estimated cost per offer | $0.00825 |
+| Average response time | 13.8 s |
+| Estimated cost per offer | $0.00190 |
