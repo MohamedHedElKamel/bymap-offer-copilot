@@ -53,3 +53,13 @@ def test_free_without_purchase_is_not_flagged():
 def test_superlative_is_flagged():
     _, warnings = check(draft(), "the cheapest pizza in Tunisia", TODAY)
     assert any("superlative" in w for w in warnings)
+
+def test_date_range_start_first_end_last():
+    d = draft(start_phrase="du 20/12 au 24/12", end_phrase="du 20/12 au 24/12", discount=None)
+    offer, _ = check(d, "pizza du 20/12 au 24/12", TODAY)
+    assert (offer.start_date, offer.end_date) == (date(2026, 12, 20), date(2026, 12, 24))
+
+def test_until_gives_only_an_end_date():
+    d = draft(start_phrase="jusqu'au 31/12", end_phrase="jusqu'au 31/12", discount=None)
+    offer, _ = check(d, "-20% jusqu'au 31/12", TODAY)
+    assert offer.start_date == TODO and offer.end_date == date(2026, 12, 31)

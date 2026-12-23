@@ -25,10 +25,14 @@ li{margin:4px 0}
 <label>Your offer in a few words (any language)</label>
 <textarea id="words" rows="2">tuna pizza buy 2 get 1 free this weekend</textarea>
 <button id="go">Generate</button> <span id="status" class="mut"></span>
+<label>Or a photo of a menu, poster or price tag</label>
+<input id="photo" type="file" accept="image/jpeg,image/png">
+<button id="go-photo">Generate from photo</button>
 
 <section id="review">
   <h2>Review before approving</h2>
   <ul id="warnings" class="warn"></ul>
+  <p class="mut">Text read from the photo: <span id="transcript"></span></p>
   <p class="mut">Red fields are missing from your words. Nothing is published until you approve.</p>
   <label>Title</label><input id="f-title">
   <label>Products (comma separated)</label><input id="f-products">
@@ -64,6 +68,7 @@ function fill(inputId, value) {
 
 function show(r) {
   currentId = r.id;
+  $("transcript").textContent = r.transcript || "";
   fill("f-title", r.offer.title);
   fill("f-products", r.offer.products.join(", "));
   fill("f-price", r.offer.price);
@@ -115,6 +120,24 @@ $("go").onclick = async () => {
     $("status").textContent = "";
   } catch (e) { $("status").textContent = e.message; $("status").className = "err"; }
   $("go").disabled = false;
+  loadHistory();
+};
+
+$("go-photo").onclick = async () => {
+  const file = $("photo").files[0];
+  if (!file) return;
+  const form = new FormData();
+  form.append("name", $("s-name").value); form.append("category", $("s-cat").value);
+  form.append("city", $("s-city").value); form.append("image", file);
+  $("go-photo").disabled = true;
+  $("status").className = "mut"; $("status").textContent = "Reading the photo… this can take up to a minute.";
+  try {
+    const res = await fetch("/api/generate-photo", {method: "POST", body: form});
+    if (!res.ok) throw new Error((await res.json()).detail);
+    show(await res.json());
+    $("status").textContent = "";
+  } catch (e) { $("status").className = "err"; $("status").textContent = e.message; }
+  $("go-photo").disabled = false;
   loadHistory();
 };
 

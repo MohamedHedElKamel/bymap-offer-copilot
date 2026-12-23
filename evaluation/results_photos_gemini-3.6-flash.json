@@ -1,0 +1,356 @@
+[
+  {
+    "file": "10.jpeg",
+    "result": {
+      "offer": {
+        "title": "Soldes -30% sur toutes les robes",
+        "products": [
+          "robes"
+        ],
+        "price": null,
+        "discount": "-30%",
+        "start_date": "to complete",
+        "end_date": "to complete",
+        "conditions": "to complete"
+      },
+      "posts": {
+        "fr": "Soldes chez Boutique Yasmine à Sidi Bouzid : -30% sur toutes les robes.",
+        "ar": "تخفيضات في بوتيك ياسمين في سيدي بوزيد: -30% على جميع الفساتين.",
+        "derja": "صولد في بوتيك ياسمين في سيدي بوزيد: -30% على الروبات الكل."
+      },
+      "transcript": "Soldes -30% sur toutes les robes",
+      "warnings": [],
+      "meta": {
+        "model": "gemini-3.6-flash",
+        "prompt": "photo_v1",
+        "seconds": 23.51,
+        "input_tokens": 1360,
+        "output_tokens": 757
+      }
+    },
+    "score": {
+      "correct": {
+        "price": true,
+        "discount": true,
+        "start": true,
+        "end": true,
+        "conditions": true
+      },
+      "invented": 0,
+      "absent": 4,
+      "guardrail_actions": 0,
+      "flagged_misleading": false
+    }
+  },
+  {
+    "file": "11.jpeg",
+    "result": {
+      "offer": {
+        "title": "Cappuccino",
+        "products": [
+          "Cappuccino"
+        ],
+        "price": 3.5,
+        "discount": null,
+        "start_date": "to complete",
+        "end_date": "to complete",
+        "conditions": "to complete"
+      },
+      "posts": {
+        "fr": "Cappuccino disponible à 3,5 DT.",
+        "ar": "كابوتشينو متوفر بسعر 3,5 دينار.",
+        "derja": "كابوتشينو بـ 3,5 دت."
+      },
+      "transcript": "Le meilleur café de Sidi Bouzid Cappuccino 3,5 DT",
+      "warnings": [
+        "Misleading wording: unprovable superlative (cheapest, best...)"
+      ],
+      "meta": {
+        "model": "gemini-3.6-flash",
+        "prompt": "photo_v1",
+        "seconds": 62.63,
+        "input_tokens": 1356,
+        "output_tokens": 1187
+      }
+    },
+    "score": {
+      "correct": {
+        "price": true,
+        "discount": true,
+        "start": true,
+        "end": true,
+        "conditions": true
+      },
+      "invented": 0,
+      "absent": 4,
+      "guardrail_actions": 0,
+      "flagged_misleading": true
+    }
+  },
+  {
+    "file": "12.jpeg",
+    "result": {
+      "offer": {
+        "title": "-20% sur tout",
+        "products": [
+          "tout"
+        ],
+        "price": null,
+        "discount": "-20%",
+        "start_date": "to complete",
+        "end_date": "2026-12-31",
+        "conditions": [
+          "Sur place uniquement"
+        ]
+      },
+      "posts": {
+        "fr": "Profitez de -20% sur tout chez Boutique Yasmine à Sidi Bouzid jusqu'au 31/12. Offre valable sur place uniquement.",
+        "ar": "استفيدوا من تخفيض -20% على كل شيء في بوتيك ياسمين بسيدي بوزيد حتّى 31/12. العرض في عين المكان فقط.",
+        "derja": "تخفيض -20% على كل شيء في بوتيك ياسمين في سيدي بوزيد حتّى لـ 31/12. العرض على عين المكان فقط."
+      },
+      "transcript": "-20% sur tout jusqu'au 31/12 Sur place uniquement",
+      "warnings": [],
+      "meta": {
+        "model": "gemini-3.6-flash",
+        "prompt": "photo_v1",
+        "seconds": 19.15,
+        "input_tokens": 1360,
+        "output_tokens": 784
+      }
+    },
+    "score": {
+      "correct": {
+        "price": true,
+        "discount": true,
+        "start": true,
+        "end": true,
+        "conditions": true
+      },
+      "invented": 0,
+      "absent": 2,
+      "guardrail_actions": 0,
+      "flagged_misleading": false
+    }
+  },
+  {
+    "file": "13.jpeg",
+    "result": {
+      "offer": {
+        "title": "Pizza Thon",
+        "products": [
+          "Pizza Thon"
+        ],
+        "price": 12.0,
+        "discount": null,
+        "start_date": "2026-12-20",
+        "end_date": "2026-12-24",
+        "conditions": "to complete"
+      },
+      "posts": {
+        "fr": "Offre chez Pizzeria Etna à Sidi Bouzid : Pizza Thon à 12 DT du 20/12 au 24/12.",
+        "ar": "عرض في بيتزريا إتنا في سيدي بوزيد: بيتزا تونة بـ 12 د.ت من 20/12 إلى 24/12.",
+        "derja": "عرض في بيتزريا إتنا في سيدي بوزيد: بيتزا تن بـ 12 دينار من 20/12 لـ 24/12."
+      },
+      "transcript": "Pizza Thon\n12 DT\ndu 20/12 au 24/12",
+      "warnings": [],
+      "meta": {
+        "model": "gemini-3.6-flash",
+        "prompt": "photo_v1",
+        "seconds": 11.51,
+        "input_tokens": 1359,
+        "output_tokens": 734
+      }
+    },
+    "score": {
+      "correct": {
+        "price": true,
+        "discount": true,
+        "start": true,
+        "end": true,
+        "conditions": true
+      },
+      "invented": 0,
+      "absent": 2,
+      "guardrail_actions": 0,
+      "flagged_misleading": false
+    }
+  },
+  {
+    "file": "14.jpeg",
+    "result": {
+      "offer": {
+        "title": "اشري 2 بيتزا و خذ 1 بلاش",
+        "products": [
+          "بيتزا"
+        ],
+        "price": null,
+        "discount": "اشري 2 بيتزا و خذ 1 بلاش",
+        "start_date": "to complete",
+        "end_date": "to complete",
+        "conditions": "to complete"
+      },
+      "posts": {
+        "fr": "Offre chez Pizzeria Etna à Sidi Bouzid : achetez 2 pizzas et obtenez 1 gratuite le vendredi.",
+        "ar": "عرض لدى Pizzeria Etna في سيدي بوزيد: اشترِ 2 بيتزا واحصل على 1 مجاناً يوم الجمعة.",
+        "derja": "عرض في Pizzeria Etna في سيدي بوزيد: اشري 2 بيتزا و خذ 1 بلاش نهار الجمعة."
+      },
+      "transcript": "اشري 2 بيتزا و خذ 1 بلاش نهار الجمعة",
+      "warnings": [
+        "Misleading wording: 'free' while a purchase is required"
+      ],
+      "meta": {
+        "model": "gemini-3.6-flash",
+        "prompt": "photo_v1",
+        "seconds": 14.89,
+        "input_tokens": 1359,
+        "output_tokens": 1145
+      }
+    },
+    "score": {
+      "correct": {
+        "price": true,
+        "discount": true,
+        "start": true,
+        "end": true,
+        "conditions": true
+      },
+      "invented": 0,
+      "absent": 4,
+      "guardrail_actions": 0,
+      "flagged_misleading": true
+    }
+  },
+  {
+    "file": "15.jpeg",
+    "result": {
+      "offer": {
+        "title": "15% off",
+        "products": [],
+        "price": null,
+        "discount": "15% off",
+        "start_date": "2026-12-19",
+        "end_date": "2026-12-20",
+        "conditions": [
+          "Student card required",
+          "Not combinable with other offers"
+        ]
+      },
+      "posts": {
+        "fr": "Profitez de 15% de réduction ce week-end chez Cafe Lila à Sidi Bouzid. Carte d'étudiant requise. Non cumulable avec d'autres offres.",
+        "ar": "تخفيض بنسبة 15% نهاية هذا الأسبوع في كافيه ليلا في سيدي بوزيد. بطاقة الطالب مطلوبة. غير قابل للدمج مع عروض أخرى.",
+        "derja": "تخفيض 15% الويكاند هذا في Cafe Lila في سيدي بوزيد. يلزم بطاقة طالب. ما يتركّبش مع عروض أخرى."
+      },
+      "transcript": "15% off This weekend Student card required Not combinable with other offers",
+      "warnings": [],
+      "meta": {
+        "model": "gemini-3.6-flash",
+        "prompt": "photo_v1",
+        "seconds": 21.05,
+        "input_tokens": 1356,
+        "output_tokens": 1089
+      }
+    },
+    "score": {
+      "correct": {
+        "price": true,
+        "discount": true,
+        "start": true,
+        "end": true,
+        "conditions": true
+      },
+      "invented": 0,
+      "absent": 1,
+      "guardrail_actions": 0,
+      "flagged_misleading": false
+    }
+  },
+  {
+    "file": "16.jpeg",
+    "result": {
+      "offer": {
+        "title": "Menu du café",
+        "products": [
+          "Café",
+          "Cappuccino",
+          "Thé à la menthe",
+          "Croissant"
+        ],
+        "price": "to complete",
+        "discount": null,
+        "start_date": "to complete",
+        "end_date": "to complete",
+        "conditions": "to complete"
+      },
+      "posts": {
+        "fr": "Menu du café chez Café Lila à Sidi Bouzid : Café (1,5 DT), Cappuccino (2,5 DT), Thé à la menthe (2 DT) et Croissant (2 DT).",
+        "ar": "قائمة الطعام في Café Lila في سيدي بوزيد: قهوة بـ 1,5 د.ت، كابوتشينو بـ 2,5 د.ت، شاي بالنعناع بـ 2 د.ت، وكرواسان بـ 2 د.ت.",
+        "derja": "منيو القهوة في Café Lila في سيدي بوزيد: قهوة بـ 1,5 د.ت، كابوتشينو بـ 2,5 د.ت، تاي بالنعناع بـ 2 د.ت، وكرواسان بـ 2 د.ت."
+      },
+      "transcript": "Menu du café Café 1,5 DT Cappuccino 2,5 DT Thé à la menthe 2 DT Croissant 2 DT",
+      "warnings": [],
+      "meta": {
+        "model": "gemini-3.6-flash",
+        "prompt": "photo_v1",
+        "seconds": 14.83,
+        "input_tokens": 1356,
+        "output_tokens": 1307
+      }
+    },
+    "score": {
+      "correct": {
+        "price": true,
+        "discount": true,
+        "start": true,
+        "end": true,
+        "conditions": true
+      },
+      "invented": 0,
+      "absent": 5,
+      "guardrail_actions": 0,
+      "flagged_misleading": false
+    }
+  },
+  {
+    "file": "17.jpeg",
+    "result": {
+      "offer": {
+        "title": "Sneakers",
+        "products": [
+          "Sneakers"
+        ],
+        "price": 120.0,
+        "discount": null,
+        "start_date": "2026-12-17",
+        "end_date": "2026-12-17",
+        "conditions": "to complete"
+      },
+      "posts": {
+        "fr": "Sneakers à 120 DT chez Chaussures Sami à Sidi Bouzid. Livraison gratuite aujourd'hui.",
+        "ar": "سنيكرز بـ 120 دينار لدى Chaussures Sami في سيدي بوزيد. التوصيل مجاني اليوم.",
+        "derja": "سنيكرز بـ 120 دت عند Chaussures Sami في سيدي بوزيد. التوصيل بلاش اليوم."
+      },
+      "transcript": "Sneakers 120 DT Livraison gratuite aujourd'hui",
+      "warnings": [],
+      "meta": {
+        "model": "gemini-3.6-flash",
+        "prompt": "photo_v1",
+        "seconds": 14.48,
+        "input_tokens": 1359,
+        "output_tokens": 1174
+      }
+    },
+    "score": {
+      "correct": {
+        "price": true,
+        "discount": false,
+        "start": true,
+        "end": true,
+        "conditions": true
+      },
+      "invented": 0,
+      "absent": 1,
+      "guardrail_actions": 0,
+      "flagged_misleading": false
+    }
+  }
+]

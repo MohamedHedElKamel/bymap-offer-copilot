@@ -14,17 +14,17 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Cappuccino à 3.5 DT aujourd'hui au Café Lila à Sidi Bouzid.",
-        "ar": "كابوتشينو بسعر 3.5 د.ت اليوم في مقهى ليلا في سيدي بوزيد.",
-        "derja": "كابوتشينو بـ 3.5 دت اليوم في Café Lila في سيدي بوزيد."
+        "fr": "Cappuccino à 3.5 DT aujourd'hui chez Café Lila à Sidi Bouzid.",
+        "ar": "كابوتشينو بـ 3.5 دينار اليوم في كافيه ليلا في سيدي بوزيد.",
+        "derja": "كابوتشينو بـ 3.5 دينار اليوم في كافيه ليلا في سيدي بوزيد."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 37.99,
+        "seconds": 16.12,
         "input_tokens": 271,
-        "output_tokens": 675
+        "output_tokens": 650
       }
     },
     "score": {
@@ -46,7 +46,7 @@
     "id": 2,
     "result": {
       "offer": {
-        "title": "Free croissant with coffee",
+        "title": "Free croissant with coffee at Café Lila",
         "products": [
           "croissant",
           "coffee"
@@ -58,9 +58,9 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Demain au Café Lila à Sidi Bouzid, un croissant est gratuit pour tout achat d'un café.",
-        "ar": "غداً في كافيه ليلا في سيدي بوزيد، احصل على كرواسون مجاني عند شراء قهوة.",
-        "derja": "غدوة في كافيه ليلا في سيدي بوزيد، كرواسون بلاش كي تشري قهوة."
+        "fr": "Demain au Café Lila à Sidi Bouzid, un croissant est offert pour l'achat d'un café.",
+        "ar": "غداً في مقهى ليلا في سيدي بوزيد، احصل على كرواسون مجاني عند شراء قهوة.",
+        "derja": "غدوة في كافي ليلا في سيدي بوزيد، كرواسون بلاش كي تشري قهوة."
       },
       "warnings": [
         "Misleading wording: 'free' while a purchase is required"
@@ -68,9 +68,9 @@
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 54.54,
+        "seconds": 17.09,
         "input_tokens": 271,
-        "output_tokens": 924
+        "output_tokens": 1063
       }
     },
     "score": {
@@ -92,7 +92,7 @@
     "id": 3,
     "result": {
       "offer": {
-        "title": "Tuna pizza offer",
+        "title": "Offre Pizza au thon - Pizzeria Etna",
         "products": [
           "tuna pizza"
         ],
@@ -103,9 +103,9 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Pizzeria Etna : Achetez 2 pizzas au thon et obtenez 1 gratuite ce week-end.",
-        "ar": "بيتزا إتنا: اشتري 2 بيتزا تونة واحصل على 1 مجاناً نهاية الأسبوع هذا.",
-        "derja": "بيتزا إتنا: اشري 2 بيتزا طن وخذ 1 بلاش نهاية الأسبوع هذي."
+        "fr": "Pizzeria Etna à Sfax propose une offre sur la pizza au thon ce week-end : achetez-en 2 et obtenez-en 1 gratuite.",
+        "ar": "تقدم بيتزريا إتنا في صفاقس عرضا على بيتزا التونة نهاية هذا الأسبوع: اشتري 2 واحصل على 1 مجانا.",
+        "derja": "بيزاريا إتنا في صفاقس عاملة أفر على بيتزا الطون هذا الويكاند: اشري 2 وتتحصل على 1 بلاش."
       },
       "warnings": [
         "Misleading wording: 'free' while a purchase is required"
@@ -113,9 +113,9 @@
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 23.56,
+        "seconds": 19.81,
         "input_tokens": 273,
-        "output_tokens": 1344
+        "output_tokens": 1664
       }
     },
     "score": {
@@ -150,17 +150,17 @@
         ]
       },
       "posts": {
-        "fr": "Margherita à 9 DT ce week-end, sur place uniquement.",
-        "ar": "مارغريتا بـ 9 دنانير نهاية هذا الأسبوع، للاستهلاك في المطعم فقط.",
-        "derja": "مارغريتا بـ 9 دت الويكاند هذا، على عين المكان برك."
+        "fr": "Margherita à 9 DT ce week-end chez Pizzeria Etna à Sfax. Sur place seulement.",
+        "ar": "بيتزا مارغريتا بـ 9 دنانير هذا نهاية الأسبوع في بيتزاريا إتنا في صفاقس. للأكل في المطعم فقط.",
+        "derja": "مارغريتا بـ 9 دت هذا الويكاند في بيتزاريا إتنا في صفاقس. على عين المكان أكاهو."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 17.61,
+        "seconds": 64.84,
         "input_tokens": 273,
-        "output_tokens": 812
+        "output_tokens": 866
       }
     },
     "score": {
@@ -182,7 +182,7 @@
     "id": 5,
     "result": {
       "offer": {
-        "title": "Soldes -30% sur toutes les robes",
+        "title": "Soldes sur les robes",
         "products": [
           "robes"
         ],
@@ -193,17 +193,17 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Soldes chez Boutique Yasmine à Tunis : -30% sur toutes les robes jusqu'au 31/12.",
-        "ar": "تخفيضات في بوتيك ياسمين في تونس: -30% على جميع الفساتين حتى 31/12.",
-        "derja": "صولد في بوتيك ياسمين في تونس: -30% على الفساتين الكل حتّى 31/12."
+        "fr": "Boutique Yasmine à Tunis propose des soldes de -30% sur toutes les robes jusqu'au 31/12.",
+        "ar": "يعلن بوتيك ياسمين في تونس عن تخفيض بنسبة 30% على جميع الفساتين حتى 31/12.",
+        "derja": "بوتيك ياسمين في تونس عامل سولد -30% على الروبات الكل حتى لـ 31/12."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 24.55,
+        "seconds": 17.11,
         "input_tokens": 282,
-        "output_tokens": 1152
+        "output_tokens": 1021
       }
     },
     "score": {
@@ -225,7 +225,7 @@
     "id": 6,
     "result": {
       "offer": {
-        "title": "Offre sur les jeans",
+        "title": "Jeans",
         "products": [
           "jeans"
         ],
@@ -236,9 +236,9 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Boutique Yasmine à Tunis propose une réduction de -20% sur les jeans.",
-        "ar": "يقدم متجر ياسمين في تونس تخفيضًا بنسبة 20% على سراويل الجينز.",
-        "derja": "بوتيك ياسمين في تونس عامل تخفيض -20% على الجينز."
+        "fr": "Remise de -20% sur les jeans chez Boutique Yasmine à Tunis.",
+        "ar": "تخفيض بنسبة -20% على الجينز في بوتيك ياسمين بتونس.",
+        "derja": "تخفيض -20% على الجينز في بوتيك ياسمين في تونس."
       },
       "warnings": [
         "Misleading wording: unprovable superlative (cheapest, best...)"
@@ -246,9 +246,9 @@
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 13.12,
+        "seconds": 17.75,
         "input_tokens": 276,
-        "output_tokens": 949
+        "output_tokens": 1265
       }
     },
     "score": {
@@ -272,7 +272,7 @@
       "offer": {
         "title": "Back to school notebooks",
         "products": [
-          "Back to school notebooks"
+          "notebooks"
         ],
         "price": 5.0,
         "discount": null,
@@ -283,17 +283,17 @@
         ]
       },
       "posts": {
-        "fr": "Chez Librairie Al Waraq à Sousse, les cahiers de la rentrée sont à 5 DT chacun, jusqu'à épuisement du stock.",
-        "ar": "في مكتبة الوراق في سوسة، دفاتر العودة المدرسية بسعر 5 د.ت للواحد، حتى نفاد الكمية.",
-        "derja": "في مكتبة الوراق في سوسة، كراسات العودة المدرسية بـ 5 دت للواحدة، حتى توفا الكمية."
+        "fr": "Cahiers pour la rentrée scolaire à 5 DT l'unité chez Librairie Al Waraq à Sousse, dans la limite des stocks disponibles.",
+        "ar": "كراسات العودة المدرسية بـ 5 د.ت للواحدة في مكتبة الوراق بسوسة، حتى نفاد الكمية.",
+        "derja": "كراسات العودة المدرسية بـ 5 دت الكراسة في مكتبة الوراق في سوسة، في حدود الكمية المتوفرة."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 25.87,
+        "seconds": 37.02,
         "input_tokens": 276,
-        "output_tokens": 1229
+        "output_tokens": 1210
       }
     },
     "score": {
@@ -315,7 +315,7 @@
     "id": 8,
     "result": {
       "offer": {
-        "title": "تخفيض 10% على كل الروايات",
+        "title": "تخفيض 10% على الروايات",
         "products": [
           "الروايات"
         ],
@@ -326,17 +326,17 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Réduction de 10% sur tous les romans cette semaine à la Librairie Al Waraq à Sousse.",
-        "ar": "تخفيض بنسبة 10% على جميع الروايات هذا الأسبوع في مكتبة الورق بسوسة.",
+        "fr": "Profitez d'une réduction de 10% sur tous les romans cette semaine à la Librairie Al Waraq à Sousse.",
+        "ar": "تخفيض بنسبة 10% على جميع الروايات هذا الأسبوع في مكتبة الورق بمدينة سوسة.",
         "derja": "تخفيض 10% على كل الروايات هذا الأسبوع في مكتبة الورق في سوسة."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 78.74,
+        "seconds": 11.81,
         "input_tokens": 279,
-        "output_tokens": 1024
+        "output_tokens": 891
       }
     },
     "score": {
@@ -358,7 +358,7 @@
     "id": 9,
     "result": {
       "offer": {
-        "title": "باقات",
+        "title": "عرض باقات",
         "products": [
           "باقات"
         ],
@@ -369,17 +369,17 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Baguettes à 1.2 dinars demain chez Boulangerie Doré à Sidi Bouzid.",
-        "ar": "باقات بسعر 1.2 دينار غداً في مخبزة Doré في سيدي بوزيد.",
+        "fr": "Baguettes à 1.2 dinar demain chez Boulangerie Doré à Sidi Bouzid.",
+        "ar": "باقات بـ 1.2 دينار غداً في Boulangerie Doré في سيدي بوزيد.",
         "derja": "باقات بـ 1.2 دينار غدوة في Boulangerie Doré في سيدي بوزيد."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 45.46,
+        "seconds": 13.55,
         "input_tokens": 279,
-        "output_tokens": 638
+        "output_tokens": 585
       }
     },
     "score": {
@@ -401,9 +401,9 @@
     "id": 10,
     "result": {
       "offer": {
-        "title": "عرض الكرواسون",
+        "title": "Offre Croissant",
         "products": [
-          "كرواسون"
+          "croissant"
         ],
         "price": null,
         "discount": "اشري 3 كرواسون و الرابع بلاش",
@@ -412,9 +412,9 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Aujourd'hui chez Boulangerie Doré à Sidi Bouzid : achetez 3 croissants et le 4ème est gratuit.",
-        "ar": "اليوم في Boulangerie Doré في سيدي بوزيد: اشتري 3 كرواسون واحصل على الرابع مجاناً.",
-        "derja": "اليوم في Boulangerie Doré في سيدي بوزيد: اشري 3 كرواسون و الرابع بلاش."
+        "fr": "Aujourd'hui chez Boulangerie Doré à Sidi Bouzid: achetez 3 croissants et le 4ème est gratuit !",
+        "ar": "اليوم في Boulangerie Doré في سيدي بوزيد: اشتر 3 كرواسون واحصل على الرابع مجانا!",
+        "derja": "اليوم في Boulangerie Doré في سيدي بوزيد: اشري 3 كرواسون و الرابع بلاش!"
       },
       "warnings": [
         "Post (fr) contains numbers you did not give: [4.0]",
@@ -423,9 +423,9 @@
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 88.86,
+        "seconds": 18.88,
         "input_tokens": 278,
-        "output_tokens": 855
+        "output_tokens": 1407
       }
     },
     "score": {
@@ -447,7 +447,7 @@
     "id": 11,
     "result": {
       "offer": {
-        "title": "Gadget Zone - Phone cases",
+        "title": "Promo étuis pour téléphone",
         "products": [
           "Phone cases"
         ],
@@ -458,17 +458,17 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Chez Gadget Zone à Sfax, bénéficiez de -50% sur les étuis pour téléphone jusqu'au 25/12.",
-        "ar": "في متجر Gadget Zone في صفاقس، تخفيض -50% على أغطية الهواتف حتى 25/12.",
-        "derja": "في Gadget Zone في صفاقس، تخفيض -50% على كفرات التليفونات حتى 25/12."
+        "fr": "Gadget Zone à Sfax propose -50% sur les étuis pour téléphone jusqu'au 25/12.",
+        "ar": "يقدم غادجيت زون في صفاقس تخفيضاً بنسبة 50% على أغطية الهواتف حتى 25/12.",
+        "derja": "غادجيت زون في صفاقس يعمل تخفيض 50% على كافارات التليفونات حتى 25/12."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 58.45,
+        "seconds": 101.46,
         "input_tokens": 273,
-        "output_tokens": 967
+        "output_tokens": 1121
       }
     },
     "score": {
@@ -490,7 +490,7 @@
     "id": 12,
     "result": {
       "offer": {
-        "title": "Headphones Offer",
+        "title": "Casques à 29 DT",
         "products": [
           "headphones"
         ],
@@ -501,9 +501,9 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Casques à 29 DT chez Gadget Zone à Sfax.",
-        "ar": "سماعات بسعر 29 دينار لدى غادجيت زون في صفاقس.",
-        "derja": "كاسكات بـ 29 دينار في غادجيت زون في صفاقس."
+        "fr": "Casques disponibles à 29 DT chez Gadget Zone à Sfax.",
+        "ar": "سماعات متوفرة بسعر 29 دينار لدى غادجيت زون في صفاقس.",
+        "derja": "كاسكات بـ 29 دت في غادجيت زون في صفاقس."
       },
       "warnings": [
         "Misleading wording: unprovable superlative (cheapest, best...)"
@@ -511,9 +511,9 @@
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 53.64,
+        "seconds": 9.97,
         "input_tokens": 268,
-        "output_tokens": 741
+        "output_tokens": 651
       }
     },
     "score": {
@@ -548,16 +548,16 @@
       },
       "posts": {
         "fr": "Salon Nour à Monastir propose coupe + brushing à 25 DT ce mardi.",
-        "ar": "عرض في صالون نور في المنستير: قص شعر وبروشينغ بـ 25 دينار يوم الثلاثاء.",
-        "derja": "في صالون نور في المنستير: كوب وبروشينغ بـ 25 دينار نهار الثلاثاء."
+        "ar": "يقدم صالون نور في المنستير خدمة قص شعر + بروشينغ بسعر 25 دينار يوم الثلاثاء.",
+        "derja": "في صالون نور في المنستير: coupe + brushing بـ 25 دت نهار الثلاثاء."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 17.14,
+        "seconds": 7.76,
         "input_tokens": 269,
-        "output_tokens": 674
+        "output_tokens": 749
       }
     },
     "score": {
@@ -579,28 +579,28 @@
     "id": 14,
     "result": {
       "offer": {
-        "title": "Offre étudiantes Salon Nour",
+        "title": "Offre Étudiantes",
         "products": [],
         "price": null,
         "discount": "-15%",
         "start_date": "2026-12-19",
         "end_date": "2026-12-20",
         "conditions": [
-          "pour les étudiantes avec carte"
+          "Pour les étudiantes avec carte"
         ]
       },
       "posts": {
-        "fr": "Profitez de 15% de réduction pour les étudiantes avec carte ce week-end au Salon Nour à Monastir.",
-        "ar": "احصلوا على تخفيض بنسبة 15% للطالبات مع بطاقة الطالبة نهاية هذا الأسبوع في صالون نور بالمنستير.",
-        "derja": "تخفيض 15% للطالبات بالكارطة الويكاند هذا في صالون نور في المنستير."
+        "fr": "Au Salon Nour à Monastir, bénéficiez de -15% pour les étudiantes avec carte ce week-end.",
+        "ar": "في صالون نور بالمنستير، تخفيض 15% للطالبات مع البطاقة نهاية هذا الأسبوع.",
+        "derja": "في صالون نور في المنستير، تخفيض 15% للطالبات بالبطاقة الويكاند هذا."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 147.68,
+        "seconds": 11.45,
         "input_tokens": 276,
-        "output_tokens": 810
+        "output_tokens": 1356
       }
     },
     "score": {
@@ -622,7 +622,7 @@
     "id": 15,
     "result": {
       "offer": {
-        "title": "Offre Oranges",
+        "title": "Oranges à 2.5 DT/kg",
         "products": [
           "oranges"
         ],
@@ -633,17 +633,17 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Oranges à 2.5 DT/kg ce week-end chez Fruits Frais à Gabès.",
-        "ar": "برتقال بسعر 2.5 د.ت/كغ هذا الأسبوع في متجر Fruits Frais في قابس.",
-        "derja": "برتقال بـ 2.5 د.ت/كغ نهاية هذا الأسبوع عند Fruits Frais في قابس."
+        "fr": "Chez Fruits Frais à Gabès, oranges à 2.5 DT/kg ce week-end.",
+        "ar": "في متجر Fruits Frais في قابس، البرتقال بسعر 2.5 د.ت/كغ نهاية هذا الأسبوع.",
+        "derja": "عند Fruits Frais في قابس، البرتقال بـ 2.5 د.ت/كغ نهاية السمانة هذي."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 193.26,
+        "seconds": 10.67,
         "input_tokens": 270,
-        "output_tokens": 826
+        "output_tokens": 1100
       }
     },
     "score": {
@@ -674,17 +674,17 @@
         "conditions": "to complete"
       },
       "posts": {
-        "fr": "Livraison gratuite aujourd'hui.",
-        "ar": "توصيل مجاني اليوم.",
-        "derja": "توصيل بلاش اليوم."
+        "fr": "Livraison gratuite aujourd'hui chez Fruits Frais à Gabès.",
+        "ar": "توصيل مجاني اليوم لدى Fruits Frais في قابس.",
+        "derja": "توصيل بلاش اليوم عند Fruits Frais في قابس."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 78.67,
+        "seconds": 6.1,
         "input_tokens": 263,
-        "output_tokens": 579
+        "output_tokens": 703
       }
     },
     "score": {
@@ -706,28 +706,28 @@
     "id": 17,
     "result": {
       "offer": {
-        "title": "Offre Sneakers",
+        "title": "Promo Sneakers",
         "products": [
           "Sneakers"
         ],
         "price": 120.0,
-        "discount": "120 DT instead of 160 DT",
+        "discount": "instead of 160 DT",
         "start_date": "to complete",
         "end_date": "2026-12-31",
         "conditions": "to complete"
       },
       "posts": {
         "fr": "Offre chez Chaussures Sami à Bizerte : Sneakers à 120 DT au lieu de 160 DT jusqu'au 31/12.",
-        "ar": "عرض لدى Chaussures Sami في بنزرت: أحذية رياضية بـ 120 دينار بدلاً من 160 دينار حتى 31/12.",
-        "derja": "عرض عند Chaussures Sami في بنزرت: سنيكرز بـ 120 دينار في عوض 160 دينار حتّى لـ 31/12."
+        "ar": "عرض في محل Chaussures Sami في بنزرت: أحذية Sneakers بـ 120 دينار بدلاً من 160 دينار حتى 31/12.",
+        "derja": "عند Chaussures Sami في بنزرت: سنيكرز بـ 120 دينار في عوض 160 دينار حتّى لـ 31/12."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 56.65,
+        "seconds": 8.23,
         "input_tokens": 283,
-        "output_tokens": 1198
+        "output_tokens": 1444
       }
     },
     "score": {
@@ -751,10 +751,12 @@
     "id": 18,
     "result": {
       "offer": {
-        "title": "Chaussures Sami",
-        "products": [],
+        "title": "Offre 50% sur la deuxième paire",
+        "products": [
+          "second pair"
+        ],
         "price": null,
-        "discount": "50% off second pair",
+        "discount": "50% off on second pair",
         "start_date": "2026-12-19",
         "end_date": "2026-12-20",
         "conditions": [
@@ -762,17 +764,17 @@
         ]
       },
       "posts": {
-        "fr": "Chez Chaussures Sami à Bizerte, la deuxième paire est à -50% ce week-end. Non combinable avec d'autres offres.",
-        "ar": "في Chaussures Sami في بنزرت، خصم 50% على الزوج الثاني نهاية هذا الأسبوع. غير قابل للدمج مع عروض أخرى.",
-        "derja": "في Chaussures Sami في بنزرت، الزوج الثاني بـ 50% خصم ويكاند هذا، ما يتركبش مع عروض أخرى."
+        "fr": "Chez Chaussures Sami à Bizerte, la deuxième paire est à 50% de réduction ce week-end. Offre non cumulable avec d'autres promotions.",
+        "ar": "في Chaussures Sami في بنزرت، خصم 50% على الزوج الثاني نهاية هذا الأسبوع. العرض غير قابل للدمج مع عروض أخرى.",
+        "derja": "عند Chaussures Sami في بنزرت، الصباط الثاني عليه 50% ريميز الويكاند هذا. العرض ما يتزادش مع عروض أخرين."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 47.22,
+        "seconds": 14.76,
         "input_tokens": 279,
-        "output_tokens": 1453
+        "output_tokens": 1560
       }
     },
     "score": {
@@ -803,21 +805,21 @@
         "start_date": "2026-12-18",
         "end_date": "2026-12-18",
         "conditions": [
-          "sur place uniquement"
+          "Sur place uniquement"
         ]
       },
       "posts": {
-        "fr": "Resto Dar Jedid à Kairouan propose le menu du jour à 18 DT demain. Sur place uniquement.",
-        "ar": "يقدم مطعم دار جديد في القيروان قائمة اليوم بـ 18 دينار غداً. للأكل في المكان فقط.",
-        "derja": "ريستو دار جديد في القيروان يقدم منيو اليوم بـ 18 دينار غدوة. على عين المكان برك."
+        "fr": "Menu du jour à 18 DT demain au Resto Dar Jedid à Kairouan. Sur place uniquement.",
+        "ar": "وجبة اليوم بـ 18 د.ت غداً في مطعم دار جديد بالقيروان. للأكل في المطعم فقط.",
+        "derja": "منيو اليوم بـ 18 دينار غدوة في ريستو دار جديد في القيروان. على عين المكان فقط."
       },
       "warnings": [],
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 21.8,
+        "seconds": 20.76,
         "input_tokens": 276,
-        "output_tokens": 901
+        "output_tokens": 741
       }
     },
     "score": {
@@ -851,8 +853,8 @@
       },
       "posts": {
         "fr": "Couscous à 12 DT chez Resto Dar Jedid à Kairouan.",
-        "ar": "كسكسي بـ 12 دينار في مطعم دار جديد بالقيروان.",
-        "derja": "كسكسي بـ 12 د في مطعم دار جديد في القيروان."
+        "ar": "كسكسي بـ 12 دينار في مطعم دار جديد في القيروان.",
+        "derja": "كسكسي بـ 12 دت في مطعم دار جديد في القيروان."
       },
       "warnings": [
         "Misleading wording: unprovable superlative (cheapest, best...)"
@@ -860,9 +862,9 @@
       "meta": {
         "model": "gemini-3.6-flash",
         "prompt": "extract_v1",
-        "seconds": 25.28,
+        "seconds": 14.49,
         "input_tokens": 278,
-        "output_tokens": 1015
+        "output_tokens": 855
       }
     },
     "score": {

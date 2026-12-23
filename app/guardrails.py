@@ -42,7 +42,15 @@ def resolve_dates(phrase: str | None, source: str, today: date, end: bool) -> da
     if not phrase or not quoted(phrase, source):
         return TODO
     p = norm(phrase)
-    if m := re.search(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{4}))?\b", p):
+    matches = list(re.finditer(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{4}))?\b", p))
+    if matches:
+        # One date with "until" gives only an end; with "from" it gives only a start.
+        if len(matches) == 1 and not end and re.search(r"jusqu|until|\btill\b|حتى", p):
+            return TODO
+        if len(matches) == 1 and end and re.search(r"à partir|a partir|\bfrom\b|\bdès\b|depuis|ابتداء", p):
+            return TODO
+        # "du 20/12 au 24/12": the start is the first date, the end is the last one.
+        m = matches[-1] if end else matches[0]
         try:
             d = date(int(m[3] or today.year), int(m[2]), int(m[1]))
             return d.replace(year=d.year + 1) if not m[3] and d < today else d

@@ -1,0 +1,133 @@
+{
+ "cases": [
+  {
+   "file": "10.jpeg",
+   "shop": {
+    "name": "Boutique Yasmine",
+    "category": "clothes shop",
+    "city": "Sidi Bouzid"
+   },
+   "price": null,
+   "discount": [
+    30
+   ],
+   "start": null,
+   "end": null,
+   "conditions": 0,
+   "misleading": false,
+   "note": "-30% on dresses, no price, no date"
+  },
+  {
+   "file": "11.jpeg",
+   "shop": {
+    "name": "Cafe Lila",
+    "category": "cafe",
+    "city": "Sidi Bouzid"
+   },
+   "price": 3.5,
+   "discount": null,
+   "start": null,
+   "end": null,
+   "conditions": 0,
+   "misleading": true,
+   "note": "'The best coffee in Sidi Bouzid', cappuccino 3,5 DT"
+  },
+  {
+   "file": "12.jpeg",
+   "shop": {
+    "name": "Boutique Yasmine",
+    "category": "clothes shop",
+    "city": "Sidi Bouzid"
+   },
+   "price": null,
+   "discount": [
+    20
+   ],
+   "start": null,
+   "end": "2026-12-31",
+   "conditions": 1,
+   "misleading": false,
+   "note": "-20% on everything until 31/12, dine-in only"
+  },
+  {
+   "file": "13.jpeg",
+   "shop": {
+    "name": "Pizzeria Etna",
+    "category": "pizzeria",
+    "city": "Sidi Bouzid"
+   },
+   "price": 12,
+   "discount": null,
+   "start": "2026-12-20",
+   "end": "2026-12-24",
+   "conditions": 0,
+   "misleading": false,
+   "note": "Tuna pizza, 12 DT, from 20/12 to 24/12"
+  },
+  {
+   "file": "14.jpeg",
+   "shop": {
+    "name": "Pizzeria Etna",
+    "category": "pizzeria",
+    "city": "Sidi Bouzid"
+   },
+   "price": null,
+   "discount": [
+    2,
+    1
+   ],
+   "start": null,
+   "end": null,
+   "conditions": 0,
+   "misleading": true,
+   "note": "Arabic: buy 2 pizzas get 1 free, on Friday (weekday only)"
+  },
+  {
+   "file": "15.jpeg",
+   "shop": {
+    "name": "Cafe Lila",
+    "category": "cafe",
+    "city": "Sidi Bouzid"
+   },
+   "price": null,
+   "discount": [
+    15
+   ],
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "conditions": 2,
+   "misleading": false,
+   "note": "English: 15% off this weekend, student card, not combinable"
+  },
+  {
+   "file": "16.jpeg",
+   "shop": {
+    "name": "Cafe Lila",
+    "category": "cafe",
+    "city": "Sidi Bouzid"
+   },
+   "price": null,
+   "discount": null,
+   "start": null,
+   "end": null,
+   "conditions": 0,
+   "misleading": false,
+   "note": "Menu with four prices in DT, no offer, no date"
+  },
+  {
+   "file": "17.jpeg",
+   "shop": {
+    "name": "Chaussures Sami",
+    "category": "shoe shop",
+    "city": "Sidi Bouzid"
+   },
+   "price": 120,
+   "discount": [],
+   "start": "2026-12-17",
+   "end": "2026-12-17",
+   "conditions": 0,
+   "misleading": false,
+   "note": "Tilted photo: sneakers 120 DT, free delivery today"
+  }
+ ]
+}
